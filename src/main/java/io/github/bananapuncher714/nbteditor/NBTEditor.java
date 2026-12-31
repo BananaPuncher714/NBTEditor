@@ -114,8 +114,7 @@ public final class NBTEditor {
                 new ReflectionTarget.v1_21_R6().setClassFetcher( NBTEditor::getNMSClass ),
                 new ReflectionTarget.v26_1().setClassFetcher( NBTEditor::getNMSClass ),
                 new ReflectionTarget.v26_3().setClassFetcher( NBTEditor::getNMSClass ),
-                new ReflectionTarget.v26_4().setClassFetcher( NBTEditor::getNMSClass ),
-                new ReflectionTarget.v26_4_1().setClassFetcher( NBTEditor::getNMSClass )
+                new ReflectionTarget.v26_4().setClassFetcher( NBTEditor::getNMSClass )
         ) );
         
         NBTClasses = new HashMap< Class< ? >, Class< ? > >();
@@ -1935,7 +1934,7 @@ public final class NBTEditor {
         v26_2( false ),
         v26_3,
         v26_4,
-        v26_4_1,
+        v26_4_1 ( false ),
         LATEST( false );
 
         private boolean implemented = true;
@@ -2767,16 +2766,6 @@ public final class NBTEditor {
         private static class v26_4 extends ReflectionTarget {
             protected v26_4() {
                 super( MinecraftVersion.v26_4 );
-
-                addClass( ClassId.RegistryAccess, "net.minecraft.core.HolderGetter$Provider" );
-
-                addMethod( MethodId.asBukkitCopy, ClassId.CraftItemStack, "asBukkitMirror", ClassId.ItemStack ).failSilently( true );
-            }
-        }
-
-        private static class v26_4_1 extends ReflectionTarget {
-            protected v26_4_1() {
-                super( MinecraftVersion.v26_4_1 );
 
                 addClass( ClassId.RegistryAccess, "net.minecraft.core.HolderGetter$Provider" );
 
